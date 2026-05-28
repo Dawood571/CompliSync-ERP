@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FbrInvoicing</RootNamespace>
+    <AssemblyName>FbrInvoicing</AssemblyName>
+    <!-- Visual Studio F5: run from project folder (fixes localhost / wwwroot not found) -->
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+    <!-- Visual Studio: kill old server before every build (fixes MSB3027 file locked) -->
+    <PreBuildEvent>powershell -NoProfile -ExecutionPolicy Bypass -File "$(MSBuildProjectDirectory)\stop-server.ps1"</PreBuildEvent>
+  </PropertyGroup>
+
+  <!-- Also run before copy + run (backup if PreBuildEvent skipped) -->
+  <Target Name="StopPreviousServer" BeforeTargets="BeforeBuild;CopyFilesToOutputDirectory;Run" Condition="'$(Configuration)' == 'Debug' AND '$(SkipStopServer)' != 'true'">
+    <Message Importance="high" Text="[FbrInvoicing] Stopping old server so build can replace FbrInvoicing.exe..." />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\stop-server.ps1&quot;" IgnoreExitCode="true" Timeout="20000" ContinueOnError="true" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- One-time import from old fbr_invoicing_v2.db only -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>

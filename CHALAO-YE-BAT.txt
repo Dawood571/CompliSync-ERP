@@ -1,0 +1,33 @@
+FBR Invoicing — project chalane ka tareeqa
+============================================
+
+GALAT (mat kholo):
+  .vs\sofware project\... nested folders
+  index.html direct file se
+
+SAHI folder:
+  C:\Users\User\Desktop\sofware project
+
+Sab se aasaan:
+  1) OPEN-APP.bat par double-click
+  2) Jab "SERVER IS READY" aaye, browser khud khulega
+  3) Login: apna email / password (DB: fbr_invoicing_v2.db)
+
+Visual Studio (green F5):
+  1) STOP-SERVER.bat chalao
+  2) FbrInvoicing.sln kholo (Desktop\sofware project)
+  3) Toolbar: profile "FbrInvoicing" — IIS Express NAHI
+  4) F5 — Output mein "SERVER IS READY" dekho
+  5) Browser: http://localhost:5000  (sirf http, https nahi)
+
+Agar Visual Studio error MSB3027 (FbrInvoicing.exe locked):
+  STOP-SERVER.bat chalao, ya dubara Build — ab build se pehle server auto-band hota hai
+
+Agar error "Port 5000 busy":
+  STOP-SERVER.bat → dubara F5 ya OPEN-APP.bat
+
+Agar "localhost not found":
+  Server start nahi hua — pehle STOP-SERVER.bat, phir OPEN-APP.bat
+
+Admin (agar DB mein hai):
+  admin@fbr.com / admin123

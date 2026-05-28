@@ -1,0 +1,10 @@
+**/bin
+**/obj
+**/.vs
+**/node_modules
+*.user
+*.suo
+.git
+.gitignore
+*.md
+stop-server.ps1
